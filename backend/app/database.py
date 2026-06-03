@@ -18,7 +18,7 @@ async def startup():
         host=os.getenv("PG_HOST", "localhost"),
         port=int(os.getenv("PG_PORT", 5432)),
         user=os.getenv("PG_USER", "deliveriq_user"),
-        password=os.getenv("PG_PASSWORD", "deliveriq_pass"),
+        password=os.getenv("PG_PASSWORD", "3022"),
         database=os.getenv("PG_DB", "deliveriq"),
         min_size=2,
         max_size=10,
