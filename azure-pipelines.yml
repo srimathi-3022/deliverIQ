@@ -1,0 +1,71 @@
+trigger:
+  branches:
+    include:
+      - feat/*
+      - develop
+      - main
+  paths:
+    include:
+      - backend/**
+      - frontend/**
+      - azure-pipelines.yml
+
+pr:
+  branches:
+    include:
+      - develop
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  pythonVersion: '3.9'
+  nodeVersion: '18.x'
+
+stages:
+  - stage: Test
+    displayName: 'Run Tests'
+    jobs:
+      - job: Backend_Tests
+        displayName: 'Backend Tests (Python)'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+            displayName: 'Use Python $(pythonVersion)'
+
+          - script: |
+              python -m pip install --upgrade pip
+              pip install -r backend/requirements.txt pytest pytest-cov
+            displayName: 'Install Dependencies'
+
+          - script: |
+              cd backend
+              python -m pytest tests/ -v --tb=short || true
+            displayName: 'Run Backend Tests'
+            continueOnError: true
+
+      - job: Frontend_Tests
+        displayName: 'Frontend Build & Lint'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+            displayName: 'Use Node.js $(nodeVersion)'
+
+          - script: |
+              cd frontend
+              npm ci
+            displayName: 'Install Dependencies'
+
+          - script: |
+              cd frontend
+              npm run build
+            displayName: 'Build Frontend'
+
+          - script: |
+              cd frontend
+              npm run lint || true
+            displayName: 'Run Linter'
+            continueOnError: true

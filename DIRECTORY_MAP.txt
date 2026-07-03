@@ -1,0 +1,337 @@
+================================================================================
+                    DELIVERIQ PROJECT DIRECTORY MAP
+================================================================================
+
+C:\Users\ASUS\Desktop\deliveryiq\
+│
+├─ 📄 START_HERE.txt ⭐️ READ THIS FIRST!
+│  └─ Quick reference card with commands and test flow
+│
+├─ 📄 TESTING_GUIDE.md ⭐️ TEST WITH THIS!
+│  └─ 10 detailed test scenarios (5 min - 30 min)
+│
+├─ 📄 QUICKSTART.md
+│  └─ Quick reference for starting and basic usage
+│
+├─ 📄 README.md
+│  └─ Full project documentation
+│
+├─ 📄 COMPLETE_SUMMARY.md
+│  └─ Complete system overview and architecture
+│
+├─ 📄 SETUP_MONGODB.md
+│  └─ MongoDB Atlas configuration guide
+│
+├─ 🚀 start.bat ⭐️ DOUBLE-CLICK TO START!
+│  └─ One-click startup for Windows (opens 2 terminals)
+│
+├─ 🔧 setup.bat
+│  └─ Automated setup script (install dependencies, seed data)
+│
+├─ 🐍 setup.sh
+│  └─ Setup script for Linux/Mac
+│
+├─ .env
+│  └─ Environment variables (MongoDB credentials configured)
+│
+├─ .gitignore
+│  └─ Git ignore patterns
+│
+├─ 📁 backend/ (FastAPI Application)
+│  │
+│  ├─ 🐍 main.py (⭐️ Main API file - 25+ endpoints + WebSocket)
+│  │  ├─ POST /orders - Create order
+│  │  ├─ GET /orders/{id} - Get order with timeline
+│  │  ├─ POST /orders/{id}/assign - Assign agent
+│  │  ├─ PATCH /orders/{id}/status - Update status
+│  │  ├─ GET /agents - List agents
+│  │  ├─ GET /analytics/* - Analytics endpoints
+│  │  ├─ WS /ws/orders/{id} - WebSocket connection
+│  │  └─ ... and 15+ more endpoints
+│  │
+│  ├─ 🗄️ models.py (Database Models)
+│  │  ├─ Customer (id, name, email, phone)
+│  │  ├─ Order (with estimated_delivery_at)
+│  │  ├─ OrderItem (items in order)
+│  │  ├─ Agent (with availability_status)
+│  │  ├─ Zone (with avg_delivery_minutes)
+│  │  ├─ Assignment (order-agent mapping)
+│  │  └─ Feedback (with sentiment analysis)
+│  │
+│  ├─ 📋 schemas.py (Pydantic Validation)
+│  │  └─ All request/response schemas
+│  │
+│  ├─ 🔌 database.py (Database Setup)
+│  │  ├─ SQLite engine setup
+│  │  ├─ MongoDB async client
+│  │  └─ Session management
+│  │
+│  ├─ ⚙️ config.py (Configuration)
+│  │  ├─ DATABASE_URL
+│  │  ├─ MONGODB_URL
+│  │  └─ SECRET_KEY
+│  │
+│  ├─ 🧠 utils.py (Utilities)
+│  │  └─ Sentiment analysis function
+│  │
+│  ├─ 🌱 init_db.py (Database Initialization)
+│  │  ├─ Creates tables
+│  │  ├─ Seeds zones (Downtown, Midtown, etc.)
+│  │  ├─ Seeds agents (6 agents)
+│  │  └─ Seeds sample customer
+│  │
+│  ├─ 📦 requirements.txt (Python Dependencies)
+│  │  ├─ fastapi
+│  │  ├─ uvicorn
+│  │  ├─ sqlalchemy
+│  │  ├─ motor (MongoDB async)
+│  │  ├─ pymongo
+│  │  └─ pydantic
+│  │
+│  └─ 🗃️ deliveryiq.db (SQLite Database)
+│     └─ Auto-created with all tables and sample data
+│
+├─ 📁 frontend/ (React Application)
+│  │
+│  ├─ 🌐 index.html (Main HTML)
+│  │
+│  ├─ 📦 package.json (Node Dependencies)
+│  │  ├─ react 18.2.0
+│  │  ├─ axios (HTTP client)
+│  │  ├─ react-hot-toast (Notifications)
+│  │  ├─ lucide-react (Icons)
+│  │  └─ tailwindcss (Styling)
+│  │
+│  ├─ package-lock.json
+│  │  └─ Locked dependency versions
+│  │
+│  ├─ ⚙️ vite.config.js
+│  │  └─ Vite build configuration + dev server
+│  │
+│  ├─ 🎨 tailwind.config.js
+│  │  └─ Tailwind CSS configuration
+│  │
+│  ├─ postcss.config.js
+│  │  └─ PostCSS configuration
+│  │
+│  ├─ 📁 src/ (Source Code)
+│  │  │
+│  │  ├─ 🎯 App.jsx (Main Component - ⭐️ Routing & Navigation)
+│  │  │  ├─ Navigation bar
+│  │  │  ├─ Route handling
+│  │  │  └─ Page switching
+│  │  │
+│  │  ├─ 📌 main.jsx (Entry Point)
+│  │  │
+│  │  ├─ 🎨 index.css (Tailwind Setup)
+│  │  │
+│  │  ├─ 📁 pages/ (6 Page Components)
+│  │  │  ├─ 🏠 OrderPlacementPage.jsx
+│  │  │  │  └─ Customer registration + order creation form
+│  │  │  │
+│  │  │  ├─ 📦 OrderTrackerPage.jsx ⭐️ (WebSocket + Timeline)
+│  │  │  │  ├─ Real-time order tracking
+│  │  │  │  ├─ WebSocket connection
+│  │  │  │  ├─ Timeline display
+│  │  │  │  └─ Feedback submission form
+│  │  │  │
+│  │  │  ├─ 🚚 AgentDashboard.jsx ⭐️ (Agent Status Management)
+│  │  │  │  ├─ List of agents
+│  │  │  │  ├─ Agent details & assignments
+│  │  │  │  ├─ Availability toggle
+│  │  │  │  └─ Order status updates
+│  │  │  │
+│  │  │  ├─ 🎯 OperationsDashboard.jsx ⭐️ (Smart Assignment)
+│  │  │  │  ├─ Zone selection
+│  │  │  │  ├─ Agent list (zone-filtered!)
+│  │  │  │  ├─ Unassigned orders
+│  │  │  │  ├─ Auto-assign button
+│  │  │  │  └─ Manual assignment
+│  │  │  │
+│  │  │  ├─ 📊 AnalyticsDashboard.jsx ⭐️ (Advanced Analytics)
+│  │  │  │  ├─ Summary stats cards
+│  │  │  │  ├─ Zone heatmap
+│  │  │  │  ├─ Agent leaderboard
+│  │  │  │  └─ Peak hours chart
+│  │  │  │
+│  │  │  └─ 👤 CustomerPortal.jsx (Order History)
+│  │  │     ├─ Order history list
+│  │  │     ├─ Re-order functionality
+│  │  │     └─ Quick reorder with prefilled form
+│  │  │
+│  │  └─ 📁 services/ (API Layer)
+│  │     └─ 🔌 api.js ⭐️ (Centralized API Service)
+│  │        ├─ Axios client instance
+│  │        ├─ API methods for:
+│  │        │  ├─ customers.create()
+│  │        │  ├─ zones.list()
+│  │        │  ├─ agents.create()
+│  │        │  ├─ orders.create()
+│  │        │  ├─ feedback.submit()
+│  │        │  ├─ analytics.*()
+│  │        │  └─ websocketURL()
+│  │        └─ Single point for all HTTP requests
+│  │
+│  └─ 📁 dist/ (Production Build)
+│     ├─ index.html
+│     └─ assets/
+│        ├─ *.js (Bundled React code)
+│        └─ *.css (Bundled Tailwind styles)
+│
+└─ .git/ (Version Control)
+   └─ All commits and history
+
+================================================================================
+                            QUICK REFERENCE
+================================================================================
+
+TO START:
+  1. Double-click: start.bat
+  OR
+  1. Terminal 1: cd backend && python -m uvicorn main:app --reload --port 8000
+  2. Terminal 2: cd frontend && npm run dev
+
+TO ACCESS:
+  - Web App:        http://localhost:3000
+  - API Docs:       http://localhost:8000/docs
+  - API Health:     http://localhost:8000/
+
+TO TEST:
+  - Follow: TESTING_GUIDE.md (10 test scenarios)
+  - Quick: START_HERE.txt (5 minute test flow)
+
+TO READ:
+  - Overview:       COMPLETE_SUMMARY.md
+  - Quick Start:    QUICKSTART.md
+  - Full Docs:      README.md
+  - MongoDB Setup:  SETUP_MONGODB.md
+
+================================================================================
+                        WHAT EACH FILE DOES
+================================================================================
+
+BACKEND FILES:
+  main.py           → All API endpoints + WebSocket logic
+  models.py         → Database table definitions
+  schemas.py        → Input/output validation rules
+  database.py       → Database connection setup
+  config.py         → Settings from .env
+  utils.py          → Sentiment analysis
+  init_db.py        → Create tables & seed sample data
+  requirements.txt  → Python packages to install
+
+FRONTEND FILES:
+  App.jsx              → Main component with routing
+  pages/*.jsx          → Each page component
+  services/api.js      → All HTTP requests
+  index.css            → Global styles (Tailwind)
+  vite.config.js       → Build & dev server config
+  tailwind.config.js   → Tailwind customization
+  package.json         → npm packages to install
+
+STARTUP FILES:
+  start.bat         → Double-click to start everything (Windows)
+  setup.bat         → Run once to install dependencies (Windows)
+  setup.sh          → Run once to install dependencies (Linux/Mac)
+  .env              → Database credentials
+
+DOCUMENTATION:
+  START_HERE.txt    → Quick reference (read first!)
+  QUICKSTART.md     → Quick start guide
+  TESTING_GUIDE.md  → 10 detailed test scenarios
+  README.md         → Full documentation
+  SETUP_MONGODB.md  → MongoDB configuration
+  COMPLETE_SUMMARY.md → System overview
+
+================================================================================
+                        FOLDER ORGANIZATION
+================================================================================
+
+backend/
+  └─ All FastAPI code (Python)
+     ├─ HTTP endpoints
+     ├─ Database models
+     ├─ Business logic
+     └─ Database files
+
+frontend/
+  └─ All React code (JavaScript)
+     ├─ UI components
+     ├─ API calls
+     ├─ Styling
+     └─ Build configuration
+
+================================================================================
+                        DATABASE STRUCTURE
+================================================================================
+
+SQLite (Local - Auto Created):
+  deliveryiq.db
+  ├─ customers table
+  ├─ orders table (with estimated_delivery_at)
+  ├─ order_items table
+  ├─ agents table (with availability_status)
+  ├─ zones table (with avg_delivery_minutes)
+  ├─ assignments table
+  └─ feedback table (with sentiment)
+
+MongoDB Atlas (Cloud):
+  ├─ delivery_events collection
+  └─ Rich timeline events for each order
+
+================================================================================
+                        RUNNING THE SYSTEM
+================================================================================
+
+STEP 1: Start
+  → Double-click: start.bat
+  OR run these in 2 terminals:
+     cd backend && python -m uvicorn main:app --reload --port 8000
+     cd frontend && npm run dev
+
+STEP 2: Open
+  → http://localhost:3000 (Your app!)
+  → http://localhost:8000/docs (API documentation)
+
+STEP 3: Test
+  → Follow TESTING_GUIDE.md
+  → Or quick 5-min test from START_HERE.txt
+
+STEP 4: Explore
+  → Review backend code (backend/main.py)
+  → Review frontend code (frontend/src/)
+  → Read the documentation
+
+================================================================================
+                        SIZE & STATS
+================================================================================
+
+Backend:
+  - 7 Python files
+  - ~400 lines of API code
+  - 25+ endpoints
+  - 1 WebSocket connection
+
+Frontend:
+  - 10 JavaScript files
+  - ~200 lines per page (6 pages)
+  - 6 fully-functional pages
+  - Real-time updates
+
+Database:
+  - 7 SQLAlchemy models
+  - 1 MongoDB collection
+  - Pre-seeded with sample data
+
+Dependencies:
+  - Backend: 8 Python packages
+  - Frontend: 5 npm packages
+  - Total: ~13 core dependencies
+
+================================================================================
+
+PROJECT COMPLETE! 🎉
+
+Everything is ready to use. Start with START_HERE.txt!
+
+================================================================================
